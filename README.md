@@ -191,7 +191,7 @@ Also see #30 for another typical deviation problem.
 
 ### Constructor
 
-- **INA226(const uint8_t address, TwoWire \*wire = Wire)** Constructor to set 
+- **INA226(const uint8_t address, TwoWire \*wire = &Wire)** Constructor to set 
 the address and optional Wire interface.
 - **bool begin()** initializes the class.
 returns true if the INA226 address is on the I2C bus.
@@ -354,7 +354,7 @@ See https://github.com/RobTillaart/INA226/pull/29 for details of the discussion.
 
 See datasheet, partially tested.
 
-Mode = 4 is not used, is also a **shutdown()** unknown if there is a difference with mode == 0.
+Mode = 4 is not used, is also a **shutDown()** unknown if there is a difference with mode == 0.
 
 - **bool setMode(uint8_t mode = 7)** mode = 0..7.
 The value 7 == ShuntBusContinuous mode.
@@ -501,8 +501,6 @@ Be aware that
 
 #### Won't
 
-- **lastError()** do we need this?
-  - no
 - if **BVCT SVCT** is set to 6 or 7
   - does the long timing affects RTOS? ==> yield()
   - wait for issue
